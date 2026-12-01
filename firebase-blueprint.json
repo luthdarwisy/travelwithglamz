@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "package": {
+      "title": "Travel Package",
+      "description": "TravelWithGlamz pilgrimage and heritage travel package document",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "slug": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 250 },
+        "category": { "type": "string", "enum": ["umrah", "alaqsa", "heritage", "general"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "priceSgd": { "type": "number" },
+        "priceBasis": { "type": "string", "maxLength": 100 },
+        "duration": { "type": "string", "maxLength": 100 },
+        "departureDate": { "type": "string", "maxLength": 50 },
+        "returnDate": { "type": "string", "maxLength": 50 },
+        "season": { "type": "string", "maxLength": 100 },
+        "shortDescription": { "type": "string", "maxLength": 1000 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "flyerImage": { "type": "string", "maxLength": 500 },
+        "whatsappNumber": { "type": "string", "maxLength": 32 },
+        "taLicense": { "type": "string", "maxLength": 40 },
+        "routeSummary": { "type": "string", "maxLength": 200 },
+        "tier": { "type": "string", "enum": ["Signature", "Exclusive", "Platinum"] },
+        "availabilityStatus": { "type": "string", "enum": ["Available", "Filling Fast", "Waitlist", "In Curation"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "category", "priceSgd", "status"]
+    },
+    "admin": {
+      "title": "Admin Record",
+      "description": "Authorized administrator profile verified by email and UID",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "displayName": { "type": "string", "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/package" },
+      "description": "Collection of pilgrimage packages managed by administrators"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/admin" },
+      "description": "Collection of verified administrator identity records"
+    }
+  }
+}

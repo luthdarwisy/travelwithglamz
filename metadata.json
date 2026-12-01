@@ -1,0 +1,6 @@
+{
+  "name": "TravelWithGlamz — Immersive Cinematic Travel",
+  "description": "Premium cinematic travel and Umrah website for TravelWithGlamz, inspired by Unseen.co with atmospheric WebGL clouds and scroll storytelling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

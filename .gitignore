@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production Build Outputs
+dist/
+build/
+
+# Testing & Coverage
+coverage/
+
+# OS & Environment Files
+.DS_Store
+Thumbs.db
+*.log
+*.local
+
+# Environment variables & secrets (Never commit secrets to GitHub)
+.env
+.env.*
+!.env.example
+
+# Vercel CLI cache & deployment metadata
+.vercel/
